@@ -44,7 +44,7 @@ func main() {
 	defer sessions.Wait()
 
 	go debugHTTP()
-	go appHTTPServer(interupt, appPortLabel, appRoot, sessions)
+	go appHTTPServer(interupt, appPortLabel, appRoot)
 	go stats(interupt, sessions)
 	ws.Listen(interupt, tcpListener, func(c *ws.Conn) { sessions.Serve(c) })
 }
@@ -62,9 +62,7 @@ func stats(interupt context.Context, sessions *session.Sessions) {
 		case <-interupt.Done():
 			return
 		case <-time.After(10 * time.Second):
-			ws, pooling := sessions.ConnectionsCount()
-			metric.Gauge("sessions.ws", ws)
-			metric.Gauge("sessions.pooling", pooling)
+			metric.Gauge("sessions.ws", sessions.ConnectionsCount())
 		}
 	}
 }

@@ -5,7 +5,6 @@ import (
 	"compress/flate"
 	"encoding/json"
 	"io"
-	"net/url"
 	"strings"
 	"sync"
 	"time"
@@ -156,23 +155,6 @@ func parse(buf []byte, serializer jsoniter.API) *Msg {
 		}
 	}
 
-	return m
-}
-
-func ParseWithMeta(buf []byte, query url.Values) *Msg {
-	m := Parse(buf)
-	if m == nil {
-		return nil
-	}
-	if len(query) > 0 {
-		meta := make(map[string]string)
-		for k, v := range query {
-			meta[k] = strings.Join(v, ",")
-		}
-		if len(meta) > 0 {
-			m.Meta = meta
-		}
-	}
 	return m
 }
 

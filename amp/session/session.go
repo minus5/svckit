@@ -188,17 +188,6 @@ func (s *session) SendMsgs(msgs []*amp.Msg) {
 	}
 }
 
-// should be called during s.Lock
-func (s *session) logOutQueueOverflow() {
-	s.log().
-		S("start", fmt.Sprintf("%v", s.stats.start)).
-		I("inMessages", s.stats.inMessages).
-		I("outMessages", s.stats.outMessages).
-		I("aliveMessages", s.stats.aliveMessages).
-		I("durationMs", int(time.Now().Sub(s.stats.start)/time.Millisecond)).
-		Info("out queue overflow")
-}
-
 func (s *session) connWrite(m *amp.Msg) {
 	var payload []byte
 	deflated := false

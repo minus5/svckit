@@ -43,8 +43,3 @@ amp:
       http_check: /index.html
       tags:
         - urlprefix-/
-    - 
-      port_label: pooling
-      http_check: /health_check
-      tags:
-        - urlprefix-/pooling strip=/pooling
