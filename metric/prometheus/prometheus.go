@@ -60,6 +60,15 @@ func Handler() http.Handler {
 	return promhttp.HandlerFor(defaultRegistry, promhttp.HandlerOpts{})
 }
 
+// Registerer is the registry Handler serves, for an application's own collectors: e.g. series computed at scrape time
+// that must disappear when their source does, which the metric interface cannot remove. Nil before Init.
+func Registerer() prom.Registerer {
+	if defaultRegistry == nil {
+		return nil // not a nil *Registry inside the interface, which callers could not tell from a registry
+	}
+	return defaultRegistry
+}
+
 func sanitizeName(s string) string {
 	s = strings.ReplaceAll(s, ".", "_")
 	s = strings.ReplaceAll(s, "-", "_")
